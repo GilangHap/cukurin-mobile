@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- CukurIn Brand Colors -->
+    <color name="cukurinForest">#1F3329</color>
+    <color name="cukurinGold">#C8993E</color>
+    <color name="cukurinInk">#1A1C1B</color>
+    <color name="cukurinCream">#F7F2E8</color>
+    <color name="cukurinCopper">#A85628</color>
+    <color name="cukurinForestDark">#121413</color>
+
+    <!-- Capacitor Default Colors (mapped to brand) -->
+    <color name="colorPrimary">@color/cukurinForest</color>
+    <color name="colorPrimaryDark">@color/cukurinForest</color>
+    <color name="colorAccent">@color/cukurinGold</color>
+</resources>

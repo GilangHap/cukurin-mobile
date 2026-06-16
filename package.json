@@ -1,0 +1,30 @@
+{
+  "name": "cukurin-mobile",
+  "version": "1.0.0",
+  "description": "CukurIn Android WebView App - Heritage Barbershop Purwokerto",
+  "scripts": {
+    "cap:sync": "npx cap sync android",
+    "cap:open": "npx cap open android",
+    "cap:run": "npx cap run android",
+    "cap:build": "npx cap sync android && npx cap open android"
+  },
+  "author": "CukurIn Team",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@capacitor/android": "^8.4.0",
+    "@capacitor/app": "^8.1.0",
+    "@capacitor/cli": "^8.4.0",
+    "@capacitor/core": "^8.4.0",
+    "@capacitor/haptics": "^8.0.2",
+    "@capacitor/keyboard": "^8.0.3",
+    "@capacitor/network": "^8.0.1",
+    "@capacitor/push-notifications": "^8.1.1",
+    "@capacitor/splash-screen": "^8.0.1",
+    "@capacitor/status-bar": "^8.0.2"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.1",
+    "typescript": "^6.0.3"
+  }
+}

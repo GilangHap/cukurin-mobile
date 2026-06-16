@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>CukurIn</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #000000;
+      overflow: hidden;
+    }
+    /* Offline state (only shown when no internet) */
+    .offline { 
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #1F3329;
+      color: #F7F2E8;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      text-align: center;
+      padding: 2rem;
+      padding-top: calc(2rem + env(safe-area-inset-top));
+      padding-bottom: calc(2rem + env(safe-area-inset-bottom));
+      -webkit-font-smoothing: antialiased;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    body.is-offline .offline { 
+      display: flex; 
+    }
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #C8993E;
+      margin-bottom: 1.5rem;
+    }
+    .offline-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 1rem;
+      opacity: 0.4;
+    }
+    .offline-icon svg {
+      width: 100%;
+      height: 100%;
+      stroke: #F7F2E8;
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .message {
+      font-size: 0.9375rem;
+      margin-bottom: 0.5rem;
+    }
+    .hint {
+      font-size: 0.8125rem;
+      opacity: 0.5;
+      margin-bottom: 2rem;
+      line-height: 1.5;
+    }
+    .btn-retry {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #C8993E;
+      color: #1A1C1B;
+      border: none;
+      padding: 0.75rem 2rem;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-radius: 4px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn-retry:active { opacity: 0.8; }
+  </style>
+</head>
+<body>
+  <!-- Offline state (only shown when no internet) -->
+  <div class="offline">
+    <h1>CUKURIN</h1>
+    <div class="offline-icon">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <line x1="1" y1="1" x2="23" y2="23"/>
+        <path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/>
+        <path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/>
+        <path d="M10.71 5.05A16 16 0 0 1 22.56 9"/>
+        <path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/>
+        <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+        <line x1="12" y1="20" x2="12.01" y2="20"/>
+      </svg>
+    </div>
+    <p class="message">Tidak ada koneksi internet</p>
+    <p class="hint">Pastikan perangkat Anda terhubung<br>ke jaringan internet.</p>
+    <button class="btn-retry" onclick="tryConnect()">Coba Lagi</button>
+  </div>
+
+  <script>
+    var TARGET_URL = 'https://cukurin-nu.vercel.app/';
+    var retryTimer = null;
+    var networkListenerAdded = false;
+
+    function getNetworkPlugin() {
+      return (window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.Network)
+        ? Capacitor.Plugins.Network
+        : null;
+    }
+
+    function tryConnect() {
+      document.body.classList.remove('is-offline');
+      if (retryTimer) { clearTimeout(retryTimer); retryTimer = null; }
+
+      var Network = getNetworkPlugin();
+
+      if (Network) {
+        Network.getStatus().then(function(status) {
+          if (status.connected) {
+            window.location.replace(TARGET_URL);
+          } else {
+            showOffline();
+          }
+        }).catch(function() {
+          fallbackConnect();
+        });
+
+        if (!networkListenerAdded) {
+          networkListenerAdded = true;
+          Network.addListener('networkStatusChange', function(status) {
+            if (status.connected) {
+              if (retryTimer) { clearTimeout(retryTimer); retryTimer = null; }
+              window.location.replace(TARGET_URL);
+            } else {
+              showOffline();
+            }
+          });
+        }
+      } else {
+        fallbackConnect();
+      }
+    }
+
+    function fallbackConnect() {
+      if (navigator.onLine) {
+        window.location.replace(TARGET_URL);
+      } else {
+        showOffline();
+      }
+    }
+
+    function showOffline() {
+      document.body.classList.add('is-offline');
+      if (!retryTimer) {
+        retryTimer = setTimeout(tryConnect, 8000);
+      }
+    }
+
+    window.addEventListener('online', function() {
+      if (retryTimer) { clearTimeout(retryTimer); retryTimer = null; }
+      tryConnect();
+    });
+    window.addEventListener('offline', showOffline);
+
+    // Setup Capacitor StatusBar
+    async function setupNativeBars() {
+      if (!window.Capacitor || !Capacitor.isNativePlatform()) return;
+
+      try {
+        const { StatusBar, Style } = await import('@capacitor/status-bar');
+        await StatusBar.setOverlaysWebView({ overlay: false });
+        await StatusBar.setBackgroundColor({ color: '#000000' });
+        await StatusBar.setStyle({ style: Style.Dark });
+      } catch (error) {
+        console.log('StatusBar setup failed:', error);
+      }
+    }
+
+    if (window.Capacitor) {
+      setupNativeBars();
+    } else {
+      window.addEventListener('DOMContentLoaded', setupNativeBars);
+    }
+
+    // Start connection attempt immediately
+    tryConnect();
+  </script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- CukurIn Scissors Icon — Gold on transparent, for adaptive icon foreground -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportHeight="108"
+    android:viewportWidth="108">
+
+    <!-- Scissors icon centered in 108dp canvas (icon area ~48dp centered) -->
+    <!-- Top blade -->
+    <path
+        android:fillColor="#C8993E"
+        android:pathData="M54,44.5 C54,44.5 60.5,38 65,35 C69.5,32 74,31 76,33 C78,35 77,39.5 74,42 C71,44.5 64,48 60,50 C56,52 54,54 54,54" />
+
+    <!-- Bottom blade -->
+    <path
+        android:fillColor="#C8993E"
+        android:pathData="M54,63.5 C54,63.5 60.5,70 65,73 C69.5,76 74,77 76,75 C78,73 77,68.5 74,66 C71,63.5 64,60 60,58 C56,56 54,54 54,54" />
+
+    <!-- Top finger ring -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#C8993E"
+        android:strokeWidth="3"
+        android:pathData="M38,37 m-7,0 a7,7 0,1 1,14 0 a7,7 0,1 1,-14 0" />
+
+    <!-- Bottom finger ring -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#C8993E"
+        android:strokeWidth="3"
+        android:pathData="M38,71 m-7,0 a7,7 0,1 1,14 0 a7,7 0,1 1,-14 0" />
+
+    <!-- Center pivot screw -->
+    <path
+        android:fillColor="#C8993E"
+        android:pathData="M54,54 m-3,0 a3,3 0,1 1,6 0 a3,3 0,1 1,-6 0" />
+
+    <!-- Top handle connector -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#C8993E"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:pathData="M44,40 L54,54" />
+
+    <!-- Bottom handle connector -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#C8993E"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:pathData="M44,68 L54,54" />
+</vector>
